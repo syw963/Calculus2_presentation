@@ -7,8 +7,10 @@ const vp = document.getElementById('slide-viewport');
 function scaleViewport() {
   const w = stage.clientWidth, h = stage.clientHeight;
   const s = Math.min(w / 1920, h / 1080);
-  vp.style.transform =
-    `translate(${(w - 1920 * s) / 2}px, ${(h - 1080 * s) / 2}px) scale(${s})`;
+  /* 창 비율에 맞춰 슬라이드 크기를 늘려 여백(검은 띠) 없이 채운다 */
+  vp.style.width = `${w / s}px`;
+  vp.style.height = `${h / s}px`;
+  vp.style.transform = `scale(${s})`;
 }
 new ResizeObserver(scaleViewport).observe(stage);
 scaleViewport();
