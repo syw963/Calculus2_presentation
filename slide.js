@@ -69,20 +69,18 @@ function showSlide(n) {
   slides[current - 1].classList.remove('active');
   current = Math.max(1, Math.min(TOTAL, n));
   slides[current - 1].classList.add('active');
+  document.getElementById('slide-counter').textContent = `${current} / ${TOTAL}`;
+  document.getElementById('btn-prev').disabled = current === 1;
+  document.getElementById('btn-next').disabled = current === TOTAL;
 }
 const navigate = d => showSlide(current + d);
-/* 전체 화면: F 키 또는 더블클릭 */
-function toggleFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen().catch(() => {});
-}
 document.addEventListener('keydown', e => {
   if (e.target.closest('input, textarea, select')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); navigate(1); }
   if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); navigate(-1); }
-  if (e.key === 'f' || e.key === 'F') toggleFullscreen();
 });
-document.addEventListener('dblclick', toggleFullscreen);
+document.getElementById('btn-prev').addEventListener('click', () => navigate(-1));
+document.getElementById('btn-next').addEventListener('click', () => navigate(1));
 showSlide(1);
 
 /* ---------- Graph class (Math and Data modules) ---------- */
@@ -301,7 +299,7 @@ function unitBase(g) {
   g.line(0, 0, 0, g.yMax - 0.04, axis, 2);
   g.arc(0, 0, 1, 0, Math.PI / 2, ref, 2, [10, 8]);
 }
-function unitMarks(g, x, { angle = true, P = 'P' } = {}) {
+function unitMarks(g, x, { angle = true, P = 'P', A = true } = {}) {
   const ink = cssVar('--c-ink'), muted = cssVar('--c-muted');
   if (angle) {
     g.arc(0, 0, 0.17, 0, x, muted, 2);
@@ -309,13 +307,12 @@ function unitMarks(g, x, { angle = true, P = 'P' } = {}) {
   }
   g.circle(0, 0, 6, ink);
   g.label(-0.07, -0.07, 'O', ink, 30, 600);
-  g.label(1.02, -0.08, 'A', ink, 30, 600);
+  if (A) g.label(1.02, -0.08, 'A', ink, 30, 600);
   if (P) g.label(1.1 * Math.cos(x), 1.1 * Math.sin(x), P, ink, 30, 600);
 }
 
 /* ===== 넓이 비교 (정석의 그림) ===== */
-function drawArea() {
-  const x = 0.7;
+function drawArea(x = 0.7) {
   const g = unitGraph('g-area'); if (!g) return;
   const [c1, c2, c3] = CURVES();
   const P = [Math.cos(x), Math.sin(x)], T = [1, Math.tan(x)];
@@ -329,6 +326,16 @@ function drawArea() {
   unitMarks(g, x, { P: null });
   g.label(1.1 * Math.cos(x + 0.1), 1.1 * Math.sin(x + 0.1), 'P', cssVar('--c-ink'), 30, 600);
   g.label(1.08, T[1], 'T', cssVar('--c-ink'), 30, 600);
+}
+function initArea() {
+  const s = $('area-slider'); if (!s) return;
+  const upd = () => {
+    const x = +s.value;
+    $('area-value').textContent = x.toFixed(2);
+    drawArea(x);
+    $('area-info').innerHTML = `sin x / x = <strong>${(Math.sin(x) / x).toFixed(3)}</strong>`;
+  };
+  s.addEventListener('input', upd); upd();
 }
 
 /* ===== 사분원의 넓이 ===== */
@@ -395,7 +402,7 @@ function drawCycleOn(id, withCuts) {
 
 /* ===== 새 근거의 연쇄: 되돌아오는 화살표 없음 ===== */
 const CHAIN_NODES = ['(sin x)′ = cos x', 'lim  sin x / x = 1', 'sin x < x ≤ tan x', '호의 길이 정의'];
-const CHAIN_TOOLS = ['합을 곱으로', '샌드위치', '삼각부등식 · 덧셈정리'];
+const CHAIN_TOOLS = ['합을 곱으로', '조임 정리', '삼각부등식 · 덧셈정리'];
 function drawChain() {
   const g = new DeckGraph('g-chain', { xMin: 0, xMax: 1740, yMin: 0, yMax: 440 });
   if (!g.canvas) return;
@@ -416,20 +423,32 @@ function drawChain() {
   g.label(cx(3), y + BH + 48, '정의 (출발점)', green, 30, 600);
 }
 
-/* ===== 호의 길이: 꺾은선 n = 1, 2, 4 ===== */
-function drawArcDef() {
-  const x = 1;
+/* ===== 호의 길이: 꺾은선 n조각 (슬라이더) ===== */
+const ARC_X = 1;
+function drawArcDef(n) {
   const g = unitGraph('g-arcdef'); if (!g) return;
-  const cs = CURVES();
+  const c1 = cssVar('--g-curve-1');
   unitBase(g);
-  g.arc(0, 0, 1, 0, x, cssVar('--c-ink'), 5);
-  [1, 2, 4].forEach((n, j) => {
-    const pts = [];
-    for (let k = 0; k <= n; k++) pts.push([Math.cos(k * x / n), Math.sin(k * x / n)]);
-    g.path(pts, cs[j], 3);
-    pts.forEach(([a, b]) => g.circle(a, b, 7, cs[j]));
-  });
-  unitMarks(g, x, { angle: false });
+  g.arc(0, 0, 1, 0, ARC_X, cssVar('--c-ink'), 5);
+  const pts = [];
+  for (let k = 0; k <= n; k++) pts.push([Math.cos(k * ARC_X / n), Math.sin(k * ARC_X / n)]);
+  g.path(pts, c1, 4);
+  pts.forEach(([a, b]) => g.circle(a, b, n > 12 ? 5 : 7, c1));
+  unitMarks(g, ARC_X, { angle: false });
+}
+function initArcDef() {
+  const s = $('arc-slider'); if (!s) return;
+  const btns = [...document.querySelectorAll('.preset-btn[data-arc]')];
+  const upd = () => {
+    const n = +s.value;
+    $('arc-value').textContent = n;
+    drawArcDef(n);
+    btns.forEach(b => b.classList.toggle('active', +b.dataset.arc === n));
+    const L = 2 * n * Math.sin(ARC_X / (2 * n));
+    $('arc-info').innerHTML = `꺾은선 길이 = <strong>${L.toFixed(4)}</strong><br>호의 길이 x = <strong>${ARC_X.toFixed(4)}</strong>`;
+  };
+  btns.forEach(b => b.addEventListener('click', () => { s.value = b.dataset.arc; upd(); }));
+  s.addEventListener('input', upd); upd();
 }
 
 /* ===== sin x < x ===== */
@@ -452,9 +471,11 @@ function drawSinX() {
   g.label(1.05 * Math.cos(x / 2) + 0.07, 1.05 * Math.sin(x / 2) + 0.03, '호 x', c3, 30, 600);
 }
 
-/* ===== 접선으로의 투영 (n = 3) ===== */
-function drawProj() {
-  const n = 3, x = 0.9;
+/* ===== 접선으로의 투영 (슬라이더: 조각 수 n) ===== */
+const PROJ_X = 0.9;
+const SUB = k => String(k).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
+function drawProj(n) {
+  const x = PROJ_X;
   const g = unitGraph('g-proj'); if (!g) return;
   const [c1, c2] = CURVES();
   const ref = cssVar('--g-ref'), ink = cssVar('--c-ink');
@@ -468,17 +489,36 @@ function drawProj() {
   Q.forEach(([a, b]) => g.line(0, 0, a, b, ref, 1.5, [8, 8]));
   Q.forEach(([a, b], k) => { if (k) g.line(1, Q[k - 1][1], a, b, c2, 7); });
   g.path(P, c1, 4);
-  P.forEach(([a, b]) => g.circle(a, b, 7, c1));
-  Q.forEach(([a, b]) => g.circle(a, b, 7, c2));
-  unitMarks(g, x, { angle: false, P: null });
-  for (let k = 1; k < n; k++) {
-    const t = k * x / n;
-    g.labelSub(0.86 * Math.cos(t) - 0.02, 0.86 * Math.sin(t), 'P', String(k), c1);
-    g.labelSub(1.12, Math.tan(t), 'Q', String(k), c2);
+  const r = n > 8 ? 5 : 7;
+  P.forEach(([a, b]) => g.circle(a, b, r, c1));
+  Q.forEach(([a, b]) => g.circle(a, b, r, c2));
+  unitMarks(g, x, { angle: false, P: null, A: false });
+  if (n <= 4) {
+    for (let k = 1; k < n; k++) {
+      const t = k * x / n;
+      g.labelSub(0.86 * Math.cos(t) - 0.02, 0.86 * Math.sin(t), 'P', String(k), c1);
+      g.labelSub(1.12, Math.tan(t), 'Q', String(k), c2);
+    }
+    g.labelSub(1.1 * Math.cos(x) - 0.04, 1.1 * Math.sin(x), 'P', String(n), c1);
+    g.label(1.04, Math.tan(x), 'T = Q' + SUB(n), ink, 30, 600, 'left');
+    g.label(1.04, -0.08, 'A = Q₀', ink, 30, 600, 'left');
+  } else {
+    g.label(1.04, Math.tan(x), 'T', ink, 30, 600, 'left');
+    g.label(1.04, -0.08, 'A', ink, 30, 600, 'left');
   }
-  g.labelSub(1.1 * Math.cos(x) - 0.04, 1.1 * Math.sin(x), 'P', String(n), c1);
-  g.label(1.04, Math.tan(x), 'T = Q₃', ink, 30, 600, 'left');
-  g.label(1.04, -0.08, 'A = Q₀', ink, 30, 600, 'left');
+}
+function initProj() {
+  const s = $('proj-slider'); if (!s) return;
+  const upd = () => {
+    const n = +s.value;
+    $('proj-value').textContent = n;
+    drawProj(n);
+    const L = 2 * n * Math.sin(PROJ_X / (2 * n));
+    $('proj-info').innerHTML = `꺾은선 길이 = <strong>${L.toFixed(4)}</strong>`
+      + `<br>호의 길이 x = <strong>${PROJ_X.toFixed(4)}</strong>`
+      + `<br>그림자 합 tan x = <strong>${Math.tan(PROJ_X).toFixed(4)}</strong>`;
+  };
+  s.addEventListener('input', upd); upd();
 }
 
 /* ===== 조각 하나 확대 ===== */
@@ -520,7 +560,8 @@ function drawPiece() {
 }
 
 function drawAllGraphs() {
-  drawArea(); drawQuarter(); drawCycleOn('g-cycle', false); drawCycleOn('g-cut', true); drawChain(); drawArcDef(); drawSinX(); drawProj(); drawPiece();
+  initArea(); drawQuarter(); drawCycleOn('g-cycle', false); drawCycleOn('g-cut', true); drawChain();
+  initArcDef(); drawSinX(); initProj(); drawPiece();
 }
 
 /* ---------- Init ---------- */

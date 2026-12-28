@@ -42,14 +42,14 @@
       <div class="title-zone"><h1 class="slide-title">출발 질문</h1></div>
       <div class="content-zone center">
         <div class="rows lg">
-          <div class="row" style="grid-template-columns: 520px 1fr;"><div class="row-term">\((\sin x)' = \cos x\)</div><div class="row-desc">근거: \(\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = 1\)</div></div>
-          <div class="row" style="grid-template-columns: 520px 1fr;"><div class="row-term">\(\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = 1\)</div><div class="row-desc">근거: 부채꼴의 넓이 \(\tfrac{1}{2}r^2\theta\) &nbsp;(수학의 정석, 넓이 비교)</div></div>
-          <div class="row" style="grid-template-columns: 520px 1fr;"><div class="row-term">부채꼴 넓이 \(\tfrac{1}{2}r^2\theta\)</div><div class="row-desc">근거: [ ? ]</div></div>
+          <div class="row"><div class="row-term">\((\sin x)' = \cos x\)</div><div class="row-desc">근거: \(\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = 1\)</div></div>
+          <div class="row"><div class="row-term">\(\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = 1\)</div><div class="row-desc">근거: 부채꼴의 넓이 \(\tfrac{1}{2}r^2\theta\)<span class="src">홍성대, 『실력 수학의 정석 [미적분Ⅱ]』, 넓이 비교, p. 85</span></div></div>
+          <div class="row"><div class="row-term">부채꼴 \(\tfrac{1}{2}r^2\theta\)</div><div class="row-desc">근거: [ ? ]</div></div>
         </div>
       </div>
     </div>
 
-    <!-- 4. 넓이 비교 -->
+    <!-- 4. 넓이 비교 (슬라이더) -->
     <div class="slide" data-section="2">
       <div class="title-zone">
         <h1 class="slide-title">넓이 비교</h1>
@@ -64,8 +64,14 @@
               <div class="legend-item"><div class="legend-line c2"></div><span>부채꼴 OAP: \(\tfrac{1}{2}x\)</span></div>
               <div class="legend-item"><div class="legend-line c3"></div><span>삼각형 OAT: \(\tfrac{1}{2}\tan x\)</span></div>
             </div>
+            <div class="slider-row">
+              <span class="slider-label">\(x\)</span>
+              <input type="range" id="area-slider" min="0.2" max="0.9" step="0.01" value="0.7">
+              <span class="slider-value" id="area-value">0.70</span>
+            </div>
             <div class="display-math-sm">\(\displaystyle \sin x &lt; x &lt; \tan x\)</div>
             <div class="display-math-sm">\(\displaystyle \cos x &lt; \frac{\sin x}{x} &lt; 1 \;\Longrightarrow\; \lim_{x\to 0}\frac{\sin x}{x} = 1\)</div>
+            <div class="info-line" id="area-info"></div>
           </div>
         </div>
       </div>
@@ -75,13 +81,13 @@
     <div class="slide" data-section="2">
       <div class="title-zone"><h1 class="slide-title">도함수 계산</h1></div>
       <div class="content-zone split">
-        <div style="display: flex; flex-direction: column; gap: 44px;">
-          <div class="display-math">\(\displaystyle \frac{\sin(x+h) - \sin x}{h} = \cos\!\left(x + \frac{h}{2}\right) \cdot \frac{\sin(h/2)}{h/2}\)</div>
-          <div class="display-math">\(\displaystyle \lim_{h\to 0}\, \cos\!\left(x + \frac{h}{2}\right) \cdot \frac{\sin(h/2)}{h/2} = \cos x \cdot 1 = \cos x\)</div>
-        </div>
+        <div class="display-math">\(\displaystyle \begin{aligned}
+          &amp;\frac{\sin(x+h) - \sin x}{h} = \cos\!\left(x + \frac{h}{2}\right) \cdot \frac{\sin(h/2)}{h/2}\\[16pt]
+          &amp;\lim_{h\to 0}\, \cos\!\left(x + \frac{h}{2}\right) \cdot \frac{\sin(h/2)}{h/2} = \cos x \cdot 1 = \cos x
+        \end{aligned}\)</div>
         <div class="rows">
           <div class="row"><div class="row-term">첫째 줄</div><div class="row-desc">\(\sin A - \sin B = 2\cos\frac{A+B}{2}\sin\frac{A-B}{2}\)</div></div>
-          <div class="row"><div class="row-term">둘째 줄</div><div class="row-desc">\(\displaystyle\lim_{t\to 0}\frac{\sin t}{t} = 1\) &nbsp;(넓이 비교)</div></div>
+          <div class="row"><div class="row-term">둘째 줄</div><div class="row-desc">\(\displaystyle\lim_{t\to 0}\frac{\sin t}{t} = 1\) (넓이 비교)</div></div>
         </div>
       </div>
     </div>
@@ -91,10 +97,10 @@
       <div class="title-zone"><h1 class="slide-title">교육과정 속 원의 넓이</h1></div>
       <div class="content-zone center">
         <div class="timeline">
-          <div class="tl-item"><div class="tl-label">초등학교 6학년</div><div class="tl-title">원의 넓이 \(\pi r^2\)</div><div class="tl-body">원을 잘게 잘라<br>직사각형 모양으로 재배열</div></div>
-          <div class="tl-item"><div class="tl-label">중학교 1학년</div><div class="tl-title">부채꼴 \(\tfrac{1}{2}rl\)</div><div class="tl-body">원의 넓이 ×<br>중심각의 비율</div></div>
-          <div class="tl-item"><div class="tl-label">수학Ⅰ</div><div class="tl-title">부채꼴 \(\tfrac{1}{2}r^2\theta\)</div><div class="tl-body">호도법으로<br>다시 표현</div></div>
-          <div class="tl-item key"><div class="tl-label">미적분Ⅱ</div><div class="tl-title">정적분</div><div class="tl-body">곡선으로 둘러싸인<br>넓이를 계산</div></div>
+          <div class="tl-item"><div class="tl-label">①</div><div class="tl-title">원의 넓이 \(\pi r^2\)</div><div class="tl-body">원을 잘게 잘라<br>직사각형 모양으로 재배열</div></div>
+          <div class="tl-item"><div class="tl-label">②</div><div class="tl-title">부채꼴 \(\tfrac{1}{2}rl\)</div><div class="tl-body">원의 넓이 ×<br>중심각의 비율</div></div>
+          <div class="tl-item"><div class="tl-label">③</div><div class="tl-title">부채꼴 \(\tfrac{1}{2}r^2\theta\)</div><div class="tl-body">호도법으로<br>다시 표현</div></div>
+          <div class="tl-item key"><div class="tl-label">④</div><div class="tl-title">정적분</div><div class="tl-body">곡선으로 둘러싸인<br>넓이를 계산</div></div>
         </div>
       </div>
     </div>
@@ -108,11 +114,11 @@
       <div class="content-zone">
         <div class="cols">
           <div class="graph-wrap"><canvas id="g-quarter" width="600" height="600"></canvas></div>
-          <div class="col controls" style="gap: 44px;">
+          <div class="col controls">
             <div class="display-math-sm">\(\displaystyle \int_0^1 \sqrt{1 - x^2}\,dx = \int_0^{\pi/2} \sqrt{1-\sin^2\theta}\;\cos\theta\,d\theta\)</div>
             <div class="display-math-sm">\(\displaystyle = \int_0^{\pi/2} \cos^2\theta\,d\theta = \frac{\pi}{4}\)</div>
             <div class="rows">
-              <div class="row" style="grid-template-columns: 330px 1fr; gap: 32px;"><div class="row-term">\(dx = \cos\theta\,d\theta\)</div><div class="row-desc txt-red">\((\sin\theta)' = \cos\theta\) 사용</div></div>
+              <div class="row"><div class="row-term">\(dx = \cos\theta\,d\theta\)</div><div class="row-desc txt-red">\((\sin\theta)' = \cos\theta\) 사용</div></div>
             </div>
           </div>
         </div>
@@ -147,12 +153,12 @@
       <div class="content-zone">
         <div class="panel">
           <div class="panel-title">정석의 출발점</div>
-          <p class="info-line">원의 넓이 = 적분값 &nbsp;→&nbsp; 치환 \(x = \sin\theta\) &nbsp;→&nbsp; <span class="txt-red">\((\sin\theta)' = \cos\theta\) 사용</span></p>
+          <p class="info-line">원의 넓이 = 적분값 → 치환 \(x = \sin\theta\) → <span class="txt-red">\((\sin\theta)' = \cos\theta\) 사용</span></p>
         </div>
         <div class="rows">
-          <div class="row" style="grid-template-columns: 80px 1fr;"><div class="row-term">①</div><div class="row-desc">각의 크기 = 호의 길이<span class="src">끊는 화살표: 극한 → 부채꼴 넓이 &nbsp;·&nbsp; 넓이 대신 길이를 비교</span></div></div>
-          <div class="row" style="grid-template-columns: 80px 1fr;"><div class="row-term">②</div><div class="row-desc">각의 크기 = 부채꼴 넓이의 2배<span class="src">끊는 화살표: 부채꼴 넓이 → 원의 넓이 &nbsp;·&nbsp; \(\tfrac{1}{2}x\)가 정의 그 자체</span></div></div>
-          <div class="row" style="grid-template-columns: 80px 1fr;"><div class="row-term">③</div><div class="row-desc">원의 넓이 = 정다각형 넓이의 극한<span class="src">끊는 화살표: 원의 넓이 → 정적분 &nbsp;·&nbsp; 내접·외접 정다각형 사이에 끼우기</span></div></div>
+          <div class="row"><div class="row-term">① 호의 길이</div><div class="row-desc">각의 크기 = 호의 길이<span class="src">끊는 화살표: 극한 → 부채꼴 넓이 · 넓이 대신 길이를 비교</span></div></div>
+          <div class="row"><div class="row-term">② 부채꼴 넓이</div><div class="row-desc">각의 크기 = 부채꼴 넓이의 2배<span class="src">끊는 화살표: 부채꼴 넓이 → 원의 넓이 · \(\tfrac{1}{2}x\)가 정의 그 자체</span></div></div>
+          <div class="row"><div class="row-term">③ 정다각형</div><div class="row-desc">원의 넓이 = 정다각형 넓이의 극한<span class="src">끊는 화살표: 원의 넓이 → 정적분 · 내접·외접 정다각형 사이에 끼우기</span></div></div>
         </div>
       </div>
     </div>
@@ -179,9 +185,12 @@
       </div>
     </div>
 
-    <!-- 10. 호의 길이의 정의 -->
+    <!-- 12. 호의 길이의 정의 (슬라이더) -->
     <div class="slide" data-section="5">
-      <div class="title-zone"><h1 class="slide-title">호의 길이의 정의</h1></div>
+      <div class="title-zone">
+        <h1 class="slide-title">호의 길이의 정의</h1>
+        <p class="slide-subtitle">중심각 1</p>
+      </div>
       <div class="content-zone">
         <div class="cols">
           <div class="graph-wrap"><canvas id="g-arcdef" width="660" height="660"></canvas></div>
@@ -189,22 +198,26 @@
             <div class="panel">
               <div class="panel-title">정의</div>
               <p class="info-line">호 AP의 길이 = 호 위에 꼭짓점을 둔 꺾은선 길이들의 상한</p>
+              <p class="info-line txt-muted">상한: 모든 꺾은선 길이 이상인 수 중 가장 작은 값</p>
             </div>
-            <div class="legend vertical">
-              <div class="legend-item"><div class="legend-line c1"></div><span>조각 1개 (현): 0.9589</span></div>
-              <div class="legend-item"><div class="legend-line c2"></div><span>조각 2개: 0.9896</span></div>
-              <div class="legend-item"><div class="legend-line c3"></div><span>조각 4개: 0.9974</span></div>
-              <div class="legend-item"><div class="legend-line" style="background: var(--c-ink);"></div><span>호 (중심각 1): 1</span></div>
+            <div class="slider-row">
+              <span class="slider-label">\(n\)</span>
+              <input type="range" id="arc-slider" min="1" max="24" step="1" value="1">
+              <span class="slider-value" id="arc-value">1</span>
             </div>
-            <div class="rows">
-              <div class="row" style="grid-template-columns: 160px 1fr; gap: 32px;"><div class="row-term">상한</div><div class="row-desc">모든 꺾은선 길이 이상인 수 중 가장 작은 값</div></div>
+            <div class="preset-row">
+              <button class="preset-btn" data-arc="1">\(n=1\)</button>
+              <button class="preset-btn" data-arc="2">\(n=2\)</button>
+              <button class="preset-btn" data-arc="4">\(n=4\)</button>
+              <button class="preset-btn" data-arc="16">\(n=16\)</button>
             </div>
+            <div class="info-line" id="arc-info"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 12. sin x < x -->
+    <!-- 13. sin x < x -->
     <div class="slide" data-section="6">
       <div class="title-zone"><h1 class="slide-title">sin x &lt; x</h1></div>
       <div class="content-zone">
@@ -213,16 +226,16 @@
           <div class="col controls">
             <div class="display-math-sm">\(\sin x = \overline{PH} &lt; \overline{AP} \le (\text{꺾은선}) \le x\)</div>
             <div class="rows">
-              <div class="row" style="grid-template-columns: 300px 1fr; gap: 32px;"><div class="row-term">\(\overline{PH} &lt; \overline{AP}\)</div><div class="row-desc">직각삼각형의 빗변</div></div>
-              <div class="row" style="grid-template-columns: 300px 1fr; gap: 32px;"><div class="row-term">\(\overline{AP} \le\) 꺾은선</div><div class="row-desc">삼각부등식</div></div>
-              <div class="row" style="grid-template-columns: 300px 1fr; gap: 32px;"><div class="row-term">꺾은선 \(\le x\)</div><div class="row-desc">상한의 정의</div></div>
+              <div class="row"><div class="row-term">\(\overline{PH} &lt; \overline{AP}\)</div><div class="row-desc">직각삼각형의 빗변</div></div>
+              <div class="row"><div class="row-term">\(\overline{AP} \le\) 꺾은선</div><div class="row-desc">삼각부등식</div></div>
+              <div class="row"><div class="row-term">꺾은선 \(\le x\)</div><div class="row-desc">상한의 정의</div></div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 13. 접선으로의 투영 -->
+    <!-- 14. 접선으로의 투영 (슬라이더) -->
     <div class="slide" data-section="6">
       <div class="title-zone">
         <h1 class="slide-title">접선으로의 투영</h1>
@@ -232,59 +245,82 @@
         <div class="cols">
           <div class="graph-wrap"><canvas id="g-proj" width="660" height="660"></canvas></div>
           <div class="col controls">
-            <div class="display-math-sm">\(\overline{Q_0Q_1} + \overline{Q_1Q_2} + \overline{Q_2Q_3} = \overline{AT} = \tan x\)</div>
+            <div class="display-math-sm">\(\overline{Q_0Q_1} + \cdots + \overline{Q_{n-1}Q_n} = \overline{AT} = \tan x\)</div>
+            <div class="slider-row">
+              <span class="slider-label">\(n\)</span>
+              <input type="range" id="proj-slider" min="1" max="12" step="1" value="3">
+              <span class="slider-value" id="proj-value">3</span>
+            </div>
+            <div class="info-line" id="proj-info"></div>
             <div class="rows">
-              <div class="row" style="grid-template-columns: 200px 1fr; gap: 32px;"><div class="row-term">목표</div><div class="row-desc">조각마다 &nbsp;현 \(\overline{P_{k-1}P_k} \le\) 그림자 \(\overline{Q_{k-1}Q_k}\)</div></div>
-              <div class="row" style="grid-template-columns: 200px 1fr; gap: 32px;"><div class="row-term">결과</div><div class="row-desc">모든 꺾은선 길이 \(\le \tan x\)</div></div>
-              <div class="row" style="grid-template-columns: 200px 1fr; gap: 32px;"><div class="row-term">상한</div><div class="row-desc">\(x \le \tan x\)</div></div>
+              <div class="row"><div class="row-term">목표</div><div class="row-desc">조각마다 현 \(\overline{P_{k-1}P_k} \le\) 그림자 \(\overline{Q_{k-1}Q_k}\)</div></div>
+              <div class="row"><div class="row-term">결과</div><div class="row-desc">모든 꺾은선 길이 \(\le \tan x\), 상한이므로 \(x \le \tan x\)</div></div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 14. 조각의 길이 -->
+    <!-- 15. 조각의 길이 -->
     <div class="slide" data-section="6">
       <div class="title-zone">
         <h1 class="slide-title">조각의 길이</h1>
-        <p class="slide-subtitle">\(0 \le a &lt; b &lt; \tfrac{\pi}{2}\), &nbsp;\(h = \tfrac{b-a}{2}\)</p>
+        <p class="slide-subtitle">\(0 \le a &lt; b &lt; \tfrac{\pi}{2}\), \(h = \tfrac{b-a}{2}\)</p>
       </div>
       <div class="content-zone">
         <div class="cols">
           <div class="graph-wrap"><canvas id="g-piece" width="660" height="660"></canvas></div>
           <div class="col controls">
             <div class="rows">
-              <div class="row" style="grid-template-columns: 260px 1fr; gap: 32px;"><div class="row-term">현 \(\overline{P_aP_b}\)</div><div class="row-desc">\(2\,\overline{P_aM} = 2\sin h\)</div></div>
-              <div class="row" style="grid-template-columns: 260px 1fr; gap: 32px;"><div class="row-term">그림자 \(\overline{Q_aQ_b}\)</div><div class="row-desc">\(\displaystyle \begin{aligned} &amp;\tan b - \tan a \\ &amp;= \frac{\sin(b-a)}{\cos a\cos b} = \frac{2\sin h\cos h}{\cos a\cos b}\end{aligned}\)</div></div>
+              <div class="row"><div class="row-term">현 \(\overline{P_aP_b}\)</div><div class="row-desc">\(2\,\overline{P_aM} = 2\sin h\)</div></div>
+              <div class="row"><div class="row-term">그림자 \(\overline{Q_aQ_b}\)</div><div class="row-desc">\(\displaystyle \begin{aligned} &amp;\tan b - \tan a \\ &amp;= \frac{\sin(b-a)}{\cos a\cos b} = \frac{2\sin h\cos h}{\cos a\cos b}\end{aligned}\)</div></div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 15. 길이 비교 -->
+    <!-- 16. 길이 비교 -->
     <div class="slide" data-section="6">
       <div class="title-zone"><h1 class="slide-title">길이 비교</h1></div>
       <div class="content-zone split">
-        <div style="display: flex; flex-direction: column; gap: 44px;">
-          <div class="display-math">\(\displaystyle \cos a\cos b = \tfrac{1}{2}\{\cos(b-a) + \cos(a+b)\} \le \tfrac{1}{2}(\cos 2h + 1) = \cos^2 h \le \cos h\)</div>
-          <div class="display-math">\(\displaystyle \overline{Q_aQ_b} = \frac{2\sin h\cos h}{\cos a\cos b} \ \ge\ \frac{2\sin h\cos h}{\cos h} = 2\sin h = \overline{P_aP_b}\)</div>
-        </div>
+        <div class="display-math">\(\displaystyle \begin{aligned}
+          &amp;\cos a\cos b = \tfrac{1}{2}\{\cos(b-a) + \cos(a+b)\} \le \tfrac{1}{2}(\cos 2h + 1) = \cos^2 h \le \cos h\\[16pt]
+          &amp;\overline{Q_aQ_b} = \frac{2\sin h\cos h}{\cos a\cos b} \ \ge\ \frac{2\sin h\cos h}{\cos h} = 2\sin h = \overline{P_aP_b}
+        \end{aligned}\)</div>
         <div class="rows">
           <div class="row"><div class="row-term">사용한 공식</div><div class="row-desc">덧셈정리, 배각공식 \(\cos 2h = 2\cos^2 h - 1\)</div></div>
-          <div class="row"><div class="row-term">결론</div><div class="row-desc">현 \(\le\) 그림자 &nbsp;→&nbsp; \(x \le \tan x\)</div></div>
+          <div class="row"><div class="row-term">결론</div><div class="row-desc">현 \(\le\) 그림자 → \(x \le \tan x\)</div></div>
         </div>
       </div>
     </div>
 
-    <!-- 16. 극한과 도함수 -->
+    <!-- 17. cos x의 극한 -->
+    <div class="slide" data-section="6">
+      <div class="title-zone">
+        <h1 class="slide-title">cos x의 극한</h1>
+        <p class="slide-subtitle">조임 정리에 쓰이는 \(\cos x \to 1\)</p>
+      </div>
+      <div class="content-zone split">
+        <div class="display-math">\(\displaystyle \begin{aligned}
+          &amp;1-\cos x = 2\sin^2\frac x2 \;\le\; 2\left(\frac x2\right)^{2}=\frac{x^2}{2}\\[16pt]
+          &amp;1-\frac{x^2}{2} \le \cos x \le 1 \qquad\Longrightarrow\qquad \lim_{x\to 0}\cos x=1
+        \end{aligned}\)</div>
+        <div class="rows">
+          <div class="row"><div class="row-term">\(\sin t \le t\)</div><div class="row-desc">13번 슬라이드의 결과</div></div>
+          <div class="row"><div class="row-term">반각 공식</div><div class="row-desc">\(1-\cos x = 2\sin^2\frac x2\), 덧셈정리에서 유도</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. 극한과 도함수 -->
     <div class="slide" data-section="7">
       <div class="title-zone"><h1 class="slide-title">극한과 도함수</h1></div>
       <div class="content-zone split">
-        <div style="display: flex; flex-direction: column; gap: 44px;">
-          <div class="display-math">\(\displaystyle \sin x &lt; x \le \tan x \;\Longrightarrow\; \cos x \le \frac{\sin x}{x} &lt; 1 \;\Longrightarrow\; \lim_{x\to 0+}\frac{\sin x}{x} = 1\)</div>
-          <div class="display-math">\(\displaystyle (\sin x)' = \cos x\)</div>
-        </div>
+        <div class="display-math">\(\displaystyle \begin{aligned}
+          &amp;\sin x &lt; x \le \tan x \;\Longrightarrow\; \cos x \le \frac{\sin x}{x} &lt; 1 \;\Longrightarrow\; \lim_{x\to 0+}\frac{\sin x}{x} = 1\\[16pt]
+          &amp;(\sin x)' = \cos x
+        \end{aligned}\)</div>
         <div class="rows">
           <div class="row"><div class="row-term">\(x &lt; 0\)</div><div class="row-desc">\(\dfrac{\sin x}{x}\)는 우함수</div></div>
           <div class="row"><div class="row-term">도함수</div><div class="row-desc">합을 곱으로 바꾸는 공식 (5번 슬라이드와 동일)</div></div>
@@ -292,7 +328,7 @@
       </div>
     </div>
 
-    <!-- 17. 새 근거의 연쇄 -->
+    <!-- 19. 새 근거의 연쇄 -->
     <div class="slide" data-section="7">
       <div class="title-zone">
         <h1 class="slide-title">새 근거의 연쇄</h1>
@@ -307,10 +343,16 @@
     <div class="slide slide-outro">
       <div class="outro-inner">
         <div class="outro-main">감사합니다</div>
+        <div class="outro-sub">질의응답</div>
       </div>
       <div class="cover-line"></div>
     </div>
 
+  </div>
+  <div id="nav-bar">
+    <button id="btn-prev">◀</button>
+    <span id="slide-counter"></span>
+    <button id="btn-next">▶</button>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
